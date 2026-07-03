@@ -25,7 +25,7 @@
             margin: 0 auto;
         }
 
-        /* --- HEADER LAYOUT DENGAN LOGO KOTAK DI KANAN ATAS --- */
+        /* --- HEADER LAYOUT DENGAN LOGO KOTAK DI KANAN ATAS (UKURAN DIPERBESAR) --- */
         header {
             display: flex;
             align-items: center;
@@ -36,10 +36,10 @@
             gap: 15px;
         }
 
-        /* Penyeimbang tak terlihat di sisi kiri agar judul tetap center di desktop */
+        /* Penyeimbang disesuaikan dengan lebar box baru (180px) agar judul tetap Center di desktop */
         header::before {
             content: '';
-            width: 120px; 
+            width: 180px; 
             display: block;
         }
 
@@ -61,15 +61,14 @@
             font-weight: bold;
         }
 
-        /* Slot Kanan Atas: Format Logo Kotak */
+        /* Slot Kanan Atas: Ukuran Box Diperbesar Sesuai Permintaan Agar Lebih Terlihat */
         .logo-top-right-box {
-            background: #fff;
             border: 1px dashed #000000;
             border-radius: 8px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            padding: 6px;
-            width: 120px; 
-            height: 85px;
+            padding: 8px;
+            width: 180px;  /* Diperbesar dari 120px */
+            height: 130px; /* Diperbesar dari 85px */
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -77,6 +76,7 @@
             text-align: center;
             cursor: pointer;
             flex-shrink: 0;
+            transition: background 0.2s;
         }
 
         .logo-top-right-box:hover {
@@ -84,9 +84,10 @@
         }
 
         .logo-top-right-box span {
-            font-size: 10px;
+            font-size: 11px;
             font-weight: bold;
             color: #000000;
+            line-height: 1.4;
         }
 
         .logo-img-square {
@@ -343,10 +344,11 @@
                 font-size: 22px;
             }
 
+            /* Penyesuaian ukuran box yang diperbesar pada tampilan Mobile */
             .logo-top-right-box {
-                margin-top: 5px;
-                width: 100px;
-                height: 75px;
+                margin-top: 10px;
+                width: 150px;
+                height: 110px;
             }
 
             .input-section {
@@ -399,8 +401,8 @@
     
     <header>
         <div class="header-title-area">
-            <h1>Multi-Team Race Tracker</h1>
-            <p>15 Tim terbagi rata dalam 3 kolom utama pas satu layar tanpa scroll samping.</p>
+            <h1>Plogging with Matters</h1>
+            <p>Road to 2026 GARMIN RUN MARATHON SERIES - INDONESIA.</p>
         </div>
 
         <label for="logoInputRight" class="logo-top-right-box" id="logoBoxRight">
@@ -411,14 +413,14 @@
     </header>
 
     <div class="input-section">
-        <input type="text" id="teamNameInput" placeholder="Nama tim (maks 15 karakter)..." maxlength="15" onkeydown="if(event.key === 'Enter') addTeam()">
+        <input type="text" id="teamNameInput" placeholder="Nama tim (maks 10 karakter)..." maxlength="10" onkeydown="if(event.key === 'Enter') addTeam()">
         <button onclick="addTeam()">+ Tambah Tim</button>
     </div>
 
     <div class="tables-grid" id="tablesGridContainer"></div>
 
     <div class="logo-footer-section">
-        <label for="logoInputLeft" class="logo-picker-label">📷 Klik di sini untuk Upload Banner Sponsor Event</label>
+        <label for="logoInputLeft" class="logo-picker-label">Our Sponsor</label>
         <input type="file" id="logoInputLeft" accept="image/*" style="display: none;" onchange="previewLeftLogo(event)">
         <div class="logo-preview-container">
             <img id="logoPreviewLeft" class="logo-img-long" src="" alt="Sponsor Banner">
@@ -665,11 +667,7 @@
     }
 
     window.onload = function() {
-        const defaultTeams = [
-            "Tim 01", "Tim 02", "Tim 03", "Tim 04", "Tim 05",
-            "Tim 06", "Tim 07", "Tim 08", "Tim 09", "Tim 10",
-            "Tim 11", "Tim 12", "Tim 13", "Tim 14", "Tim 15"
-        ];
+        const defaultTeams = [];
         defaultTeams.forEach(name => {
             document.getElementById('teamNameInput').value = name;
             addTeam();
